@@ -396,9 +396,20 @@
     document.addEventListener('click', function (e) {
       if (typeof fbq !== 'function') return;
       var buy = e.target.closest('a[data-amazon]');
-      if (buy) { fbq('track', 'InitiateCheckout', { content_name: buy.dataset.amazon }); return; }
+      if (buy) {
+        fbq('track', 'InitiateCheckout', { content_name: buy.dataset.amazon });
+        if (typeof gtag === 'function') {
+          gtag('event', 'buy_on_amazon', { item_name: buy.dataset.amazon, link_url: buy.href });
+        }
+        return;
+      }
       var link = e.target.closest('a[data-product]');
-      if (link) { fbq('track', 'Contact', { content_name: link.dataset.product }); }
+      if (link) {
+        fbq('track', 'Contact', { content_name: link.dataset.product });
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', { item_name: link.dataset.product, method: 'whatsapp' });
+        }
+      }
     });
 
     // Shelf filter.
